@@ -23,16 +23,36 @@ function getComputerChoice() {
 }
 
 function playRound(humanChoice, computerChoice) {
-  if ((humanChoice = computerChoice)) {
-    return "It's a draw";
+  let outcome = "That's odd";
+  if (humanChoice == computerChoice) {
+    outcome = "It's a draw!";
   } else if (humanChoice == "Rock" && computerChoice == "Paper") {
+    outcome = "You lost. " + computerChoice + " beats " + humanChoice + ".";
+    ++computerScore;
+  } else if (humanChoice == "Rock" && computerChoice == "Scissors") {
+    outcome = "You won. " + humanChoice + " beats " + computerChoice + ".";
+    ++humanScore;
+  } else if (humanChoice == "Paper" && computerChoice == "Rock") {
+    outcome = "You won. " + humanChoice + " beats " + computerChoice + ".";
+    ++humanScore;
+  } else if (humanChoice == "Paper" && computerChoice == "Scissors") {
+    outcome = "You lost. " + computerChoice + " beats " + humanChoice + ".";
+    ++computerScore;
+  } else if (humanChoice == "Scissors" && computerChoice == "Rock") {
+    outcome = "You lost. " + computerChoice + " beats " + humanChoice + ".";
+    ++computerScore;
+  } else {
+    outcome = "You won. " + humanChoice + " beats " + computerChoice + ".";
+    ++humanScore;
   }
+
+  return outcome;
 }
 
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
-
-console.log(getHumanChoice());
-console.log(getComputerChoice());
+console.log(playRound(humanSelection, computerSelection));
+console.log(
+  "Current score: User: " + humanScore + " Computer: " + computerScore
+);
