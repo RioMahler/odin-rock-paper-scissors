@@ -49,10 +49,30 @@ function playRound(humanChoice, computerChoice) {
   return outcome;
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+function endGame() {
+  if (humanScore > computerScore) {
+    console.log("You won!");
+  } else if (computerScore > humanScore) {
+    console.log("You lost!");
+  } else {
+    return;
+  }
+}
 
-console.log(playRound(humanSelection, computerSelection));
-console.log(
-  "Current score: User: " + humanScore + " Computer: " + computerScore
-);
+function playGame() {
+  let score = humanScore + computerScore;
+
+  for (let i = 0; i < 5; i++) {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+
+    playRound(humanSelection, computerSelection);
+
+    console.log(
+      "Current score: User: " + humanScore + " Computer: " + computerScore
+    );
+  }
+  endGame();
+}
+
+playGame();
