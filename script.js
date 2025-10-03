@@ -60,8 +60,6 @@ function endGame() {
 }
 
 function playGame() {
-  let score = humanScore + computerScore;
-
   for (let i = 0; i < 5; i++) {
     const humanSelection = getHumanChoice();
     const computerSelection = getComputerChoice();
@@ -74,5 +72,3 @@ function playGame() {
   }
   endGame();
 }
-
-playGame();
