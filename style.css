@@ -20,7 +20,7 @@
 }
 
 #buttons {
-  margin: 2rem 0;
+  margin: 2rem 0 4rem;
   display: inline grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -45,4 +45,8 @@ p,
 button {
   font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
   margin: 0;
+}
+
+.end {
+  scale: 5;
 }
